@@ -1,14 +1,37 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Publicação OK</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Gerenciador de Vida com Stitch</title>
+    <link rel="stylesheet" href="style.css"> 
 </head>
 <body>
-    <h1>SUCESSO! Site Publicado!</h1>
-    <p>A estrutura limpa funcionou no Pages.</p>
+
+    <h1>Minhas Anotações</h1>
+
+    <div class="tab-buttons">
+        <button class="tab-btn active" data-tab="tarefas">Lista de Tarefas</button>
+        <button class="tab-btn" data-tab="notas">Bloco de Notas</button>
+        <button class="tab-btn" data-tab="calendario">Calendário de Eventos</button>
+    </div>
+
+    <div class="content-container">
+
+        <div id="input-area" class="input-container">
+            </div>
+
+        <div id="calendario-view" class="tab-content" style="display:none;">
+            <h2>Calendário de Eventos</h2>
+            <div id="calendar-container">
+                </div>
+        </div>
+        
+        <ul id="listaDeItens">
+            </ul>
+
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>

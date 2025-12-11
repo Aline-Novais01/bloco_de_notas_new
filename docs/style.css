@@ -1,7 +1,349 @@
+/* ================================================= */
+/* 1. ESTILOS GERAIS E FUNDO             */
+/* ================================================= */
+
 body {
-    background-color: #2ecc71; /* Verde */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 20px;
+    color: #2c3e50; /* Cor de texto mais escura */
+
+    /* Fundo do Stitch Azul Grande (Caminho corrigido para sua estrutura) */
+    background-image: url('imagens/todolist.jpg'); 
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat; 
+    background-attachment: fixed; 
+}
+
+h1 {
+    color: #4a148c; /* Roxo escuro para destaque */
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8); /* Sombra branca para ler no fundo */
+}
+
+/* --- Container Principal --- */
+.content-container {
+    width: 100%;
+    max-width: 550px; /* Pouco maior para o calendário */
+    background-color: rgba(255, 255, 255, 0.95); /* Fundo branco semi-transparente */
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); 
+}
+
+/* --- Estilos de Abas --- */
+.tab-buttons {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 550px;
+    margin-bottom: 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.tab-btn {
+    flex-grow: 1;
+    padding: 12px 10px;
+    background-color: #f8f8f8;
+    color: #6a1b9a; /* Roxo */
+    border: 1px solid #e0e0e0;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.tab-btn.active {
+    background-color: #ffffff;
+    color: #e91e63; /* Rosa forte de destaque */
+    border: 1px solid #e0e0e0;
+    border-bottom: 1px solid #ffffff; 
+}
+
+/* --- Estilos de Entrada e Botão --- */
+.input-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap; 
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+#inputPrincipal, #tituloNota, #conteudoNota {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.2s;
+}
+
+#inputPrincipal:focus, #tituloNota:focus, #conteudoNota:focus {
+    border-color: #e91e63;
+}
+
+#conteudoNota {
+    min-height: 80px;
+    resize: vertical;
+}
+
+#adicionarItemBtn {
+    padding: 12px 20px;
+    background-color: #e91e63; 
     color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    width: 100%; 
+    transition: background-color 0.2s;
+}
+
+#adicionarItemBtn:hover {
+    background-color: #c2185b;
+}
+
+/* ================================================= */
+/* 2. ESTILOS DA LISTA DE ITENS - CHECKLIST E POST-IT          */
+/* ================================================= */
+
+#listaDeItens {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#listaDeItens li {
+    padding: 15px;
+    margin-bottom: 12px; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave para o efeito flutuante */
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+    transition: all 0.3s ease;
+}
+
+.task-text {
+    flex-grow: 1;
+    margin-right: 15px;
+    line-height: 1.4;
+    color: #2c3e50; 
+}
+
+/* ------------------ A) LISTA DE TAREFAS (CHECKLIST) ------------------ */
+
+.tipo-tarefas { 
+    background-color: #f7f7f7; 
+    border-left: 5px solid #6a1b9a;
+}
+
+.tipo-tarefas .task-text {
+    cursor: pointer; 
+    position: relative;
+    padding-left: 30px; 
+    font-size: 1.0em;
+}
+
+/* Checkbox customizado (simulado) */
+.tipo-tarefas .task-text::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    border: 2px solid #a0a0a0;
+    border-radius: 4px;
+    background-color: white;
+    transition: all 0.2s;
+}
+
+.tipo-tarefas.concluida {
+    background-color: #ebebeb !important;
+    opacity: 0.8;
+}
+
+.tipo-tarefas.concluida .task-text::before {
+    border-color: #4caf50; 
+    background-color: #4caf50;
+}
+
+.tipo-tarefas.concluida .task-text::after {
+    content: '✓';
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.tipo-tarefas.concluida .task-text {
+    text-decoration: line-through;
+    color: #a0a0a0;
+}
+
+/* -------------------- B) BLOCO DE NOTAS (POST-ITS) -------------------- */
+
+.tipo-notas { 
+    align-items: flex-start; 
+}
+
+/* Cores dos Post-its */
+.tipo-notas:nth-child(3n + 1) { 
+    background-color: #ffcccc; /* Rosa Claro */
+    border-left: 5px solid #e91e63;
+}
+.tipo-notas:nth-child(3n + 2) {
+    background-color: #ffeb99; /* Amarelo Post-it */
+    border-left: 5px solid #ff9800;
+}
+.tipo-notas:nth-child(3n) {
+    background-color: #ccf2ff; /* Azul Claro */
+    border-left: 5px solid #03a9f4;
+}
+
+.tipo-notas .task-text {
+    cursor: pointer; 
+    padding-left: 0; 
+}
+
+.tipo-notas .task-text strong {
+    font-size: 1.1em;
+    color: #2c3e50;
+}
+
+.tipo-notas .content-text {
+    font-style: italic;
+    color: #555;
+    display: block;
+    font-size: 0.9em;
+    white-space: pre-wrap;
+    margin-top: 5px;
+}
+
+/* ------------------- C) EVENTOS ------------------- */
+.tipo-evento {
+    background-color: #f3e5f5; /* Lavanda suave */
+    border-left: 5px solid #6a1b9a;
+    align-items: center;
+}
+
+
+/* --- Botão de Excluir --- */
+.delete-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+/* ================================================= */
+/* 3. ESTILOS DO CALENDÁRIO              */
+/* ================================================= */
+
+#calendario-view h2 {
+    color: #e91e63;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 5px;
+    margin-top: 0;
+}
+
+.calendar-header {
+    display: flex; /* Adicionado para alinhar botões e título */
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f8bbd0; /* Rosa mais escuro para o cabeçalho */
+    border-radius: 8px 8px 0 0;
+    padding: 5px 15px; /* Adicionado padding horizontal */
+}
+
+.calendar-header h2 {
+    color: #e91e63 !important;
+    border: none;
+    font-weight: bold;
+    margin: 0; /* Removido margem padrão do h2 */
+}
+
+.calendar-header button {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #e91e63;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.calendar-grid {
+    display: grid; /* ESSENCIAL para o layout de grade */
+    grid-template-columns: repeat(7, 1fr);
+    border: none;
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+    width: 100%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.day-header {
+    font-weight: bold;
+    padding: 8px 0;
     text-align: center;
-    padding-top: 50px;
-    font-family: sans-serif;
+    background-color: #fce4ec; /* Rosa mais claro */
+    color: #e91e63;
+    border-bottom: 1px solid #f06292;
+}
+
+.calendar-day {
+    padding: 10px 0;
+    text-align: center;
+    border: 1px solid #f3e5f5;
+    background-color: #fff;
+    cursor: pointer;
+    position: relative;
+    font-size: 0.9em;
+    min-height: 35px;
+    transition: background-color 0.2s;
+}
+
+.calendar-day:hover {
+    background-color: #ffe0f0; /* Rosa suave ao passar o mouse */
+}
+
+.current-day {
+    background-color: #f8bbd0; /* Rosa de destaque para o dia atual */
+    border: 2px solid #e91e63;
+    font-weight: bold;
+}
+
+/* Pontinhos de evento */
+.event-dot {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    background-color: #4a148c; /* Roxo para evento */
+    border-radius: 50%;
+}
+.event-done {
+    background-color: #4caf50; /* Verde para concluído */
 }
